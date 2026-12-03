@@ -1,0 +1,1 @@
+export const elements = Object.fromEntries(['fileA', 'fileB', 'nameA', 'nameB', 'inputA', 'inputB', 'colorA', 'colorB', 'replacement', 'output', 'diagnostic', 'mode', 'limit', 'stats', 'probe', 'solve', 'sample', 'export', 'error', 'x', 'y'].map(id => [id, document.getElementById(id)]));

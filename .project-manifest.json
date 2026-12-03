@@ -1,0 +1,207 @@
+{
+  "name": "solo-0092-matte-pair",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "alpha",
+      "path": "domain/alpha.js"
+    },
+    {
+      "id": "background",
+      "path": "domain/background.js"
+    },
+    {
+      "id": "bounds",
+      "path": "domain/bounds.js"
+    },
+    {
+      "id": "composite",
+      "path": "domain/composite.js"
+    },
+    {
+      "id": "conditioning",
+      "path": "domain/conditioning.js"
+    },
+    {
+      "id": "decode",
+      "path": "domain/decode.js"
+    },
+    {
+      "id": "diagnostic-view",
+      "path": "domain/diagnostic-view.js"
+    },
+    {
+      "id": "diagnostics",
+      "path": "domain/diagnostics.js"
+    },
+    {
+      "id": "encode",
+      "path": "domain/encode.js"
+    },
+    {
+      "id": "foreground",
+      "path": "domain/foreground.js"
+    },
+    {
+      "id": "input-pair",
+      "path": "domain/input-pair.js"
+    },
+    {
+      "id": "preview",
+      "path": "domain/preview.js"
+    },
+    {
+      "id": "probe",
+      "path": "domain/probe.js"
+    },
+    {
+      "id": "residual",
+      "path": "domain/residual.js"
+    },
+    {
+      "id": "sample",
+      "path": "domain/sample.js"
+    },
+    {
+      "id": "solve-pixel",
+      "path": "domain/solve-pixel.js"
+    },
+    {
+      "id": "solve",
+      "path": "domain/solve.js"
+    },
+    {
+      "id": "srgb",
+      "path": "domain/srgb.js"
+    },
+    {
+      "id": "vector",
+      "path": "domain/vector.js"
+    },
+    {
+      "id": "canvas-view",
+      "path": "ui/canvas-view.js"
+    },
+    {
+      "id": "elements",
+      "path": "ui/elements.js"
+    },
+    {
+      "id": "export",
+      "path": "ui/export.js"
+    },
+    {
+      "id": "image-import",
+      "path": "ui/image-import.js"
+    },
+    {
+      "id": "inputs",
+      "path": "ui/inputs.js"
+    },
+    {
+      "id": "main",
+      "path": "ui/main.js"
+    },
+    {
+      "id": "pointer",
+      "path": "ui/pointer.js"
+    },
+    {
+      "id": "probe-view",
+      "path": "ui/probe-view.js"
+    },
+    {
+      "id": "render-view",
+      "path": "ui/render-view.js"
+    },
+    {
+      "id": "result-state",
+      "path": "ui/result-state.js"
+    },
+    {
+      "id": "status",
+      "path": "ui/status.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "input",
+      "name": "照片配对",
+      "entry": "ui/main.js",
+      "steps": [
+        "读取两张已对齐的不透明图",
+        "验证像素尺寸形状与颜色可求解性"
+      ],
+      "success": "验证像素尺寸形状与颜色可求解性",
+      "failure": "尺寸不同、透明或底色近似时拒绝",
+      "verification": "npm run demo",
+      "module_ids": [
+        "image-import",
+        "input-pair",
+        "conditioning"
+      ]
+    },
+    {
+      "id": "solve",
+      "name": "线性色反演",
+      "entry": "ui/main.js",
+      "steps": [
+        "把两个实底像素转换为线性 sRGB",
+        "估计覆盖度和未预乘前景色"
+      ],
+      "success": "估计覆盖度和未预乘前景色",
+      "failure": "零覆盖时返回透明黑",
+      "verification": "npm run demo",
+      "module_ids": [
+        "srgb",
+        "alpha",
+        "foreground",
+        "solve-pixel"
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "name": "像素诊断",
+      "entry": "ui/main.js",
+      "steps": [
+        "用原底色重建两张输入图",
+        "定位残差超阈值点并查看其透明度"
+      ],
+      "success": "定位残差超阈值点并查看其透明度",
+      "failure": "异常实底像素触发高残差",
+      "verification": "npm run demo",
+      "module_ids": [
+        "composite",
+        "residual",
+        "diagnostics",
+        "probe"
+      ]
+    },
+    {
+      "id": "preview",
+      "name": "换底及透明图",
+      "entry": "ui/main.js",
+      "steps": [
+        "以预览色重新合成并查看透明度",
+        "预览生成独立色图，导出使用透明 RGBA"
+      ],
+      "success": "预览生成独立色图，导出使用透明 RGBA",
+      "failure": "改变输入或求解失败时禁用导出",
+      "verification": "npm run demo",
+      "module_ids": [
+        "preview",
+        "encode",
+        "export",
+        "result-state"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "照片配对",
+      "线性色反演",
+      "像素诊断",
+      "换底及透明图"
+    ]
+  }
+}

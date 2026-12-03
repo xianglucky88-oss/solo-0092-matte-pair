@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双底抠图台</title><link rel="stylesheet" href="./style.css"></head><body>
+<main><header><div><h1>双底抠图台</h1><p>用两张对齐、实底的图像还原透明前景。</p></div><div class="actions"><button id="sample">载入示例</button><button id="export">导出透明 PNG</button></div></header>
+<div class="workbench"><section class="sources"><h2>输入配对</h2>
+<div class="source"><label>图像 A<input type="file" id="fileA" accept="image/png,image/jpeg,image/webp"></label><label>底色 A<input type="color" id="colorA"></label><canvas id="inputA" aria-label="图像 A"></canvas><p id="nameA"></p></div>
+<div class="source"><label>图像 B<input type="file" id="fileB" accept="image/png,image/jpeg,image/webp"></label><label>底色 B<input type="color" id="colorB"></label><canvas id="inputB" aria-label="图像 B"></canvas><p id="nameB"></p></div>
+<button id="solve">解算前景</button><p id="error" role="alert"></p></section>
+<div><div class="results"><section><h2>替换底色预览</h2><canvas id="output" aria-label="替换底色预览"></canvas><label>预览底色<input type="color" id="replacement" value="#426c60"></label></section>
+<section><h2>像素诊断</h2><canvas id="diagnostic" aria-label="像素诊断图"></canvas><label>显示<select id="mode"><option value="alpha">透明度</option><option value="residual">残差</option></select></label></section></div>
+<section class="readout"><label>残差阈值（千分数）<input id="limit" type="range" min="1" max="100" value="15"></label><p id="stats" aria-live="polite"></p><div class="sliders"><label>X<input id="x" type="range" min="0"></label><label>Y<input id="y" type="range" min="0"></label></div><output id="probe" aria-live="polite"></output></section></div></div>
+</main><script type="module" src="./ui/main.js"></script></body></html>

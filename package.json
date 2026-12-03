@@ -1,0 +1,14 @@
+{
+  "name": "solo-0092-matte-pair",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node tools/serve.js",
+    "demo": "node tools/demo.js"
+  }
+}
