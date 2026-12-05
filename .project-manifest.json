@@ -59,6 +59,10 @@
       "path": "domain/residual.js"
     },
     {
+      "id": "reverse-proof",
+      "path": "domain/reverse-proof.js"
+    },
+    {
       "id": "sample",
       "path": "domain/sample.js"
     },

@@ -18,3 +18,12 @@
 | 线性色反演 | 估计覆盖度和未预乘前景色 | 零覆盖时返回透明黑 | `domain/srgb.js`、`domain/alpha.js`、`domain/foreground.js`、`domain/solve-pixel.js` |
 | 像素诊断 | 定位残差超阈值点并查看其透明度 | 异常实底像素触发高残差 | `domain/composite.js`、`domain/residual.js`、`domain/diagnostics.js`、`domain/probe.js` |
 | 换底及透明图 | 预览生成独立色图，导出使用透明 RGBA | 改变输入或求解失败时禁用导出 | `domain/preview.js`、`domain/encode.js`、`ui/export.js`、`ui/result-state.js` |
+| 反序打样 | 穷举两片档位与全图共用原顺序，反序后按整数偏移逐像素判定线性颜色唯一性 | 无共用顺序、两种顺序都成立、错位后套印歧义；歧义定位偏移、像素和候选色 | `domain/reverse-proof.js`、`tools/reverse-proof-check.js`、`tools/reverse-proof-demo.js` |
+
+## 反序打样规则
+
+两张半透明印花片各有至多八档中性透过率，同一像素的三个通道共用所选档位。黑底标定图给出该片的自身颜色分量 `K`，且每个通道满足 `K_c <= 1-t`。若前片为 `F`、后片为 `R`，底色为 `G`，则叠照线性颜色为：
+
+`C = K_F + t_F K_R + t_F t_R G`。
+
+同一像素的同一组档位必须同时解释黑底和另一已知实底叠照；所有像素必须共用同一个前后顺序。顺序不可行或两个顺序都可行时不进入反序打样。原顺序唯一后，按反序和印工给出的新底色、整像素偏移重新合成；偏移只移动指定片，片外按无片处理，源标定性质与档位随片移动。只有原叠照中成立的档位解释可用于打样。每个条件在线性颜色中判断整张图是否唯一；唯一结果经原台 sRGB 编码形成与不透明 PNG 一致的预览。歧义结果必须包含偏移、像素及可出现颜色。验收入口为 `npm run reverse`，回归检查包含在 `npm run demo` 与 `npm test` 中。

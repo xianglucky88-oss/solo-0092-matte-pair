@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "reverse": "node tools/reverse-proof-demo.js",
+    "test": "node --test tools/reverse-proof.test.js"
   }
 }
