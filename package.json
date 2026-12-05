@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "stage": "node tools/stage-demo.js",
+    "stage:cli": "node tools/stage-cli.js"
   }
 }

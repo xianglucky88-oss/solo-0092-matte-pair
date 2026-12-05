@@ -5,7 +5,7 @@ import { extname } from 'node:path';
 const output = new URL('../dist/', import.meta.url);
 await readFile(new URL('index.html', output)).catch(() => { throw new Error('请先运行 npm run build'); });
 const assets = new Set(JSON.parse(await readFile(new URL('assets.json', output), 'utf8')));
-assets.add('index.html').add('style.css');
+assets.add('index.html').add('stage.html').add('style.css');
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
 const host = process.env.BIND_HOST || '127.0.0.1';
 const port = Number(process.env.PORT ?? 8080);

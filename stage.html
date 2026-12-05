@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双底台 · 多板位编排解算</title><link rel="stylesheet" href="./style.css"><style>
+.stage-page main { max-width: 1280px; }
+.stage-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+.stage-bar button { padding:8px 14px; border-radius:8px; border:1px solid #2c4a52; background:#16323a; color:#e8f4f2; cursor:pointer; font-size:14px; }
+.stage-bar button.active { background:#0e7c86; border-color:#39c6d2; }
+.stage-bar button:disabled { opacity:.45; cursor:not-allowed; }
+.stage-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px; }
+.stage-card { background:#10242b; border:1px solid #24424c; border-radius:12px; padding:12px; }
+.stage-card h2 { font-size:15px; margin:0 0 8px; color:#bfe8e4; }
+.stage-card canvas { width:100%; height:auto; image-rendering:pixelated; border-radius:6px; background:#0b1a1f; display:block; }
+.stage-meta { font-size:12px; color:#9fc4c0; margin-top:6px; line-height:1.5; }
+.stage-report { margin-top:14px; background:#0c1d23; border:1px solid #24424c; border-radius:12px; padding:12px 14px; }
+.stage-report pre { white-space:pre-wrap; word-break:break-all; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.6; color:#d7ece9; margin:0; max-height:340px; overflow:auto; }
+.stage-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
+.stage-table th,.stage-table td { border-bottom:1px solid #24424c; padding:5px 8px; text-align:left; color:#d7ece9; }
+.badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; }
+.badge.ok { background:#14532d; color:#bbf7d0; }
+.badge.wait { background:#78350f; color:#fde68a; }
+.badge.no { background:#7f1d1d; color:#fecaca; }
+.stage-link { color:#7fd6de; font-size:13px; text-decoration:none; margin-left:auto; }
+@media (max-width: 900px) { .stage-grid { grid-template-columns: 1fr; } }
+</style></head>
+<body class="stage-page">
+<main>
+<header><div><h1>双底台 · 多板位编排解算</h1><p>候选色卡单射指派 × 统一曝光增益 × 双底共享 α/F；全解释一致才确认区域，商品全覆盖才放行透明稿。</p></div>
+<div class="actions"><a class="stage-link" href="./index.html">返回经典双底抠图 →</a><button id="download" disabled>下载透明稿 PNG</button></div></header>
+<div class="stage-bar" id="scenarioBar">
+  <button data-scenario="confirmed" class="active">01 唯一确认</button>
+  <button data-scenario="ambiguous">02 歧义·待补拍</button>
+  <button data-scenario="gain">03 增益冲突</button>
+  <button data-scenario="assign">04 板位见证冲突</button>
+  <button data-scenario="gamut">05 越界色陷阱</button>
+</div>
+<div class="stage-grid">
+  <section class="stage-card"><h2>照片 1（青框=其板位边界）</h2><canvas id="photo1"></canvas><p class="stage-meta" id="meta1"></p></section>
+  <section class="stage-card"><h2>照片 2（品红框=其板位边界）</h2><canvas id="photo2"></canvas><p class="stage-meta" id="meta2"></p></section>
+  <section class="stage-card"><h2>预演：已确认区恢复 + 待补拍标记</h2><canvas id="rehearsal"></canvas><p class="stage-meta" id="metaRehearsal"></p></section>
+</div>
+<section class="stage-report"><h2 style="margin:0 0 8px;font-size:15px;color:#bfe8e4">解算报告</h2><pre id="report">正在载入领域模块…</pre><div id="tableWrap"></div></section>
+</main>
+<script type="module" src="./ui/stage-main.js"></script>
+</body></html>

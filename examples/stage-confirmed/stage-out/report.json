@@ -1,0 +1,241 @@
+{
+  "status": "complete",
+  "exportAllowed": true,
+  "explanationCount": 1,
+  "chosenExplanationId": 1,
+  "product": {
+    "total": 5824,
+    "outsideSlotCount": 0,
+    "outsideSamples": [],
+    "confirmedPixels": 5824,
+    "pendingPixels": 0
+  },
+  "regions": [
+    {
+      "id": 0,
+      "slot1Id": null,
+      "slot2Id": null,
+      "productPixelCount": 0,
+      "confirmed": false,
+      "pair": null,
+      "candidatePairs": [
+        {
+          "card1": null,
+          "card2": null,
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "slot1Id": "P1_A",
+      "slot2Id": "P2_A",
+      "productPixelCount": 0,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_CREAM",
+        "card2": "K_RED"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_CREAM",
+          "card2": "K_RED",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slot1Id": "P1_B",
+      "slot2Id": "P2_A",
+      "productPixelCount": 112,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_NAVY",
+        "card2": "K_RED"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_NAVY",
+          "card2": "K_RED",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slot1Id": "P1_B",
+      "slot2Id": "P2_B",
+      "productPixelCount": 4816,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_NAVY",
+        "card2": "K_GOLD"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_NAVY",
+          "card2": "K_GOLD",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slot1Id": "P1_C",
+      "slot2Id": "P2_B",
+      "productPixelCount": 112,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_GREEN",
+        "card2": "K_GOLD"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_GREEN",
+          "card2": "K_GOLD",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slot1Id": "P1_C",
+      "slot2Id": "P2_C",
+      "productPixelCount": 784,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_GREEN",
+        "card2": "K_GRAY"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_GREEN",
+          "card2": "K_GRAY",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slot1Id": "P1_D",
+      "slot2Id": "P2_C",
+      "productPixelCount": 0,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_GOLD",
+        "card2": "K_GRAY"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_GOLD",
+          "card2": "K_GRAY",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slot1Id": "P1_D",
+      "slot2Id": "P2_D",
+      "productPixelCount": 0,
+      "confirmed": true,
+      "pair": {
+        "card1": "K_GOLD",
+        "card2": "K_CREAM"
+      },
+      "candidatePairs": [
+        {
+          "card1": "K_GOLD",
+          "card2": "K_CREAM",
+          "explanationIds": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "id": 1,
+      "assignment1": {
+        "P1_A": "K_CREAM",
+        "P1_B": "K_NAVY",
+        "P1_C": "K_GREEN",
+        "P1_D": "K_GOLD"
+      },
+      "assignment2": {
+        "P2_A": "K_RED",
+        "P2_B": "K_GOLD",
+        "P2_C": "K_GRAY",
+        "P2_D": "K_CREAM"
+      },
+      "assignmentKey1": "P1_A=K_CREAM|P1_B=K_NAVY|P1_C=K_GREEN|P1_D=K_GOLD",
+      "assignmentKey2": "P2_A=K_RED|P2_B=K_GOLD|P2_C=K_GRAY|P2_D=K_CREAM",
+      "gains": {
+        "photo1": 1.0015212787806789,
+        "photo2": 0.972763162231369
+      },
+      "gainRanges": {
+        "photo1": {
+          "min": 0.9853721378806108,
+          "max": 1.0179652529916945
+        },
+        "photo2": {
+          "min": 0.9570092498185392,
+          "max": 0.988308563353909
+        }
+      },
+      "regionPairs": {
+        "0": {
+          "card1": null,
+          "card2": null
+        },
+        "1": {
+          "card1": "K_CREAM",
+          "card2": "K_RED"
+        },
+        "2": {
+          "card1": "K_NAVY",
+          "card2": "K_RED"
+        },
+        "3": {
+          "card1": "K_NAVY",
+          "card2": "K_GOLD"
+        },
+        "4": {
+          "card1": "K_GREEN",
+          "card2": "K_GOLD"
+        },
+        "5": {
+          "card1": "K_GREEN",
+          "card2": "K_GRAY"
+        },
+        "6": {
+          "card1": "K_GOLD",
+          "card2": "K_GRAY"
+        },
+        "7": {
+          "card1": "K_GOLD",
+          "card2": "K_CREAM"
+        }
+      },
+      "productMaxResidual": 0.004228016580130056
+    }
+  ],
+  "conflicts": null
+}

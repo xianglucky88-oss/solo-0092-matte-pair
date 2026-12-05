@@ -10,6 +10,7 @@ import { summarize } from '../domain/diagnostics.js';
 import { replaceBackground } from '../domain/preview.js';
 import { diagnosticPixels } from '../domain/diagnostic-view.js';
 import { linear8, encode8 } from '../domain/srgb.js';
+import { runStageScenarios } from './stage-demo.js';
 
 for (let i = 0; i < 256; i += 1) assert.equal(encode8(linear8[i]), i);
 const backgrounds = sampleBackgrounds.map(parseBackground);
@@ -43,3 +44,6 @@ assert.throws(() => recover(first, second, [backgrounds[0], backgrounds[0]]), /�
 contaminated.pixels[3] = 0;
 assert.throws(() => recover(first, contaminated, backgrounds), /不透明/);
 console.log('通过 · 失配、近同色与含透明输入验证');
+
+// 双底台多板位编排：候选色卡指派、统一增益、全解释确认、预演与无解回退。
+await runStageScenarios();
