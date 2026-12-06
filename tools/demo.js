@@ -10,6 +10,7 @@ import { summarize } from '../domain/diagnostics.js';
 import { replaceBackground } from '../domain/preview.js';
 import { diagnosticPixels } from '../domain/diagnostic-view.js';
 import { linear8, encode8 } from '../domain/srgb.js';
+import { runGlassAcceptance } from './glass-acceptance.js';
 
 for (let i = 0; i < 256; i += 1) assert.equal(encode8(linear8[i]), i);
 const backgrounds = sampleBackgrounds.map(parseBackground);
@@ -43,3 +44,6 @@ assert.throws(() => recover(first, second, [backgrounds[0], backgrounds[0]]), /�
 contaminated.pixels[3] = 0;
 assert.throws(() => recover(first, contaminated, backgrounds), /不透明/);
 console.log('通过 · 失配、近同色与含透明输入验证');
+
+// 磨纹玻璃模式：无噪声标定验收（列秩闸门、唯一性分类、交件重开与新底图预演、CLI 端到端）。
+runGlassAcceptance();

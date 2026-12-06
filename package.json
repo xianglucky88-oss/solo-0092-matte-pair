@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "test": "node tools/glass-acceptance.js",
+    "glass": "node tools/glass.js",
+    "glass:accept": "node tools/glass-acceptance.js",
+    "glass:demo": "node tools/glass-demo.js"
   }
 }

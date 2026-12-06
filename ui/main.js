@@ -8,6 +8,7 @@ import { clearResult, configureProbe } from './result-state.js';
 import { showProbe } from './probe-view.js';
 import { samplePosition } from './pointer.js';
 import { downloadMatte } from './export.js';
+import { initGlassMode } from './glass-mode.js';
 
 const images = [null, null];
 let result = null;
@@ -57,4 +58,23 @@ for (const canvas of [e.output, e.diagnostic]) canvas.addEventListener('click', 
 e.solve.addEventListener('click', solve);
 e.sample.addEventListener('click', loadSample);
 e.export.addEventListener('click', () => { if (result) downloadMatte(result, notify); });
+
+// 模式切换：纯色双底流程保持原有行为；磨纹玻璃模式为独立标定/交件流程。
+const tabSolid = document.getElementById('tabSolid');
+const tabGlass = document.getElementById('tabGlass');
+const solidMode = document.getElementById('solidMode');
+const glassMode = document.getElementById('glassMode');
+function showMode(mode) {
+  const glass = mode === 'glass';
+  solidMode.hidden = glass;
+  glassMode.hidden = !glass;
+  tabSolid.classList.toggle('active', !glass);
+  tabGlass.classList.toggle('active', glass);
+  tabSolid.setAttribute('aria-selected', String(!glass));
+  tabGlass.setAttribute('aria-selected', String(glass));
+}
+tabSolid.addEventListener('click', () => showMode('solid'));
+tabGlass.addEventListener('click', () => showMode('glass'));
+initGlassMode();
+
 loadSample();

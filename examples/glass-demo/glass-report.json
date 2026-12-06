@@ -1,0 +1,25 @@
+{
+  "format": "matte-pair-glass-report",
+  "ok": true,
+  "width": 168,
+  "height": 112,
+  "groupCount": 3,
+  "region": {
+    "kind": "rect",
+    "left": 26,
+    "top": 20,
+    "right": 141,
+    "bottom": 91
+  },
+  "counts": {
+    "total": 8352,
+    "unique": 8352,
+    "insufficient": 0,
+    "noExplanation": 0,
+    "ambiguous": 0
+  },
+  "maxResidual": 1.5970558209232877e-13,
+  "insufficient": [],
+  "noExplanation": [],
+  "ambiguous": []
+}

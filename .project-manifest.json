@@ -39,6 +39,18 @@
       "path": "domain/encode.js"
     },
     {
+      "id": "glass-model",
+      "path": "domain/glass-model.js"
+    },
+    {
+      "id": "glass-job",
+      "path": "domain/glass-job.js"
+    },
+    {
+      "id": "glass-report",
+      "path": "domain/glass-report.js"
+    },
+    {
       "id": "foreground",
       "path": "domain/foreground.js"
     },
@@ -121,6 +133,10 @@
     {
       "id": "status",
       "path": "ui/status.js"
+    },
+    {
+      "id": "glass-mode",
+      "path": "ui/glass-mode.js"
     }
   ],
   "workflows": [
@@ -194,6 +210,27 @@
         "export",
         "result-state"
       ]
+    },
+    {
+      "id": "glass-calibrate",
+      "name": "磨纹玻璃标定与交件",
+      "entry": "ui/glass-mode.js",
+      "steps": [
+        "读取黑底玻璃照与至少三组对齐的裸底图/带玻璃图标定数据并线性化",
+        "圈定标定区，逐像素组装四个正交候选位置的三通道读数列并检验三列线性无关",
+        "枚举至多两个非负共用比例支持，校验全部标定组重现与全白底满值约束，唯一确定位置与比例",
+        "导出可重新打开的 .glass.json 交件，并在任意同尺寸新底图上区内按计划成像、区外原样预演"
+      ],
+      "success": "标定区全部像素唯一确定并生成玻璃交件，新底图预演与无噪声真值一致",
+      "failure": "列秩不足提示补拍；无合格解释或仍有多种解释时指出像素位置与分类，拒绝交件（CLI 退出码 2）",
+      "verification": "npm test",
+      "module_ids": [
+        "glass-model",
+        "glass-job",
+        "glass-report",
+        "glass-mode",
+        "srgb"
+      ]
     }
   ],
   "complexity": {
@@ -201,7 +238,9 @@
       "照片配对",
       "线性色反演",
       "像素诊断",
-      "换底及透明图"
+      "换底及透明图",
+      "磨纹玻璃标定（候选列秩、稀疏双位置唯一性）",
+      "玻璃交件重开与同尺寸新底图预演"
     ]
   }
 }

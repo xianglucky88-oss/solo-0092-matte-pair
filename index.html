@@ -1,11 +1,48 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双底抠图台</title><link rel="stylesheet" href="./style.css"></head><body>
-<main><header><div><h1>双底抠图台</h1><p>用两张对齐、实底的图像还原透明前景。</p></div><div class="actions"><button id="sample">载入示例</button><button id="export">导出透明 PNG</button></div></header>
-<div class="workbench"><section class="sources"><h2>输入配对</h2>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双底抠图台 · 磨纹玻璃模式</title><link rel="stylesheet" href="./style.css"></head><body>
+<main><header><div><h1>双底抠图台</h1><p>纯色双底反演透明前景，或用标定数据复原磨纹玻璃的双影换底。</p></div><div class="actions"><button id="sample">载入纯色示例</button><button id="export">导出透明 PNG</button></div></header>
+<nav class="mode-tabs" role="tablist" aria-label="流程切换">
+<button id="tabSolid" class="mode-tab active" role="tab" aria-selected="true">纯色双底流程</button>
+<button id="tabGlass" class="mode-tab" role="tab" aria-selected="false">磨纹玻璃模式</button>
+</nav>
+<div class="workbench" id="solidMode"><section class="sources"><h2>输入配对</h2>
 <div class="source"><label>图像 A<input type="file" id="fileA" accept="image/png,image/jpeg,image/webp"></label><label>底色 A<input type="color" id="colorA"></label><canvas id="inputA" aria-label="图像 A"></canvas><p id="nameA"></p></div>
 <div class="source"><label>图像 B<input type="file" id="fileB" accept="image/png,image/jpeg,image/webp"></label><label>底色 B<input type="color" id="colorB"></label><canvas id="inputB" aria-label="图像 B"></canvas><p id="nameB"></p></div>
 <button id="solve">解算前景</button><p id="error" role="alert"></p></section>
 <div><div class="results"><section><h2>替换底色预览</h2><canvas id="output" aria-label="替换底色预览"></canvas><label>预览底色<input type="color" id="replacement" value="#426c60"></label></section>
 <section><h2>像素诊断</h2><canvas id="diagnostic" aria-label="像素诊断图"></canvas><label>显示<select id="mode"><option value="alpha">透明度</option><option value="residual">残差</option></select></label></section></div>
 <section class="readout"><label>残差阈值（千分数）<input id="limit" type="range" min="1" max="100" value="15"></label><p id="stats" aria-live="polite"></p><div class="sliders"><label>X<input id="x" type="range" min="0"></label><label>Y<input id="y" type="range" min="0"></label></div><output id="probe" aria-live="polite"></output></section></div></div>
+
+<section id="glassMode" class="glass-mode" hidden aria-label="磨纹玻璃模式">
+<div class="glass-lead"><h2>磨纹玻璃模式</h2><p>接收一张黑底玻璃照与至少三组对齐的棚拍标定数据（每组含同尺寸裸底图和带玻璃图）。在裸底图上圈出标定区后，逐像素判定四个正交邻点中实际贡献的至多两个位置与共用比例；只有全区唯一确定时才导出可重新打开的玻璃交件，并可在任意同尺寸新底图上预演，区外原样显示新底图。</p></div>
+<div class="glass-grid">
+<section class="glass-panel"><h3>① 标定素材</h3>
+<div class="g-source"><label>黑底玻璃照（黑底实拍值）<input type="file" id="gBlack" accept="image/png,image/jpeg,image/webp"></label><canvas id="gBlackCanvas" class="g-canvas"></canvas><p id="gBlackName" class="g-name">未选择</p></div>
+<div id="gPairs" class="g-pairs"></div>
+<button id="gAddPair" type="button" class="g-secondary">＋ 增加一组标定</button>
+<p class="g-hint">每组 = 同尺寸、已对齐的裸底图 + 带玻璃图；至少三组，建议使用差异明显的文字海报或彩色底。</p>
+</section>
+<section class="glass-panel"><h3>② 圈定标定区</h3>
+<p class="g-hint">在第一组裸底图上按住拖动圈出矩形（也可直接填坐标，含端点）；区域边距图像边缘至少 1 像素，边上的候选邻点仍读整张裸底图。</p>
+<canvas id="gRegionCanvas" class="g-region-canvas" aria-label="标定区圈选画布"></canvas>
+<p id="gRegionText" class="g-name">尚未圈定</p>
+<div class="g-coords"><label>左<input id="gRLeft" type="number" min="0" step="1" placeholder="x0"></label><label>上<input id="gRTop" type="number" min="0" step="1" placeholder="y0"></label><label>右<input id="gRRight" type="number" min="0" step="1" placeholder="x1"></label><label>下<input id="gRBottom" type="number" min="0" step="1" placeholder="y1"></label></div>
+<button id="gCalibrate" type="button">开始标定</button>
+<p id="gStatus" class="g-status" role="alert"></p>
+</section>
+<section class="glass-panel g-report-panel"><h3>③ 标定报告与问题定位</h3>
+<pre id="gReport" class="g-report">导入素材并圈定区域后，这里给出列秩、合格解释与唯一性判定。</pre>
+<canvas id="gProblemCanvas" class="g-canvas" hidden aria-label="问题像素定位图"></canvas>
+<p class="g-legend"><span class="g-dot" style="background:#e0a106"></span>需补拍（列秩不足）<span class="g-dot" style="background:#d23b3b"></span>没有合格解释<span class="g-dot" style="background:#8a3ffc"></span>多种解释</p>
+</section>
+<section class="glass-panel"><h3>④ 玻璃交件与新底图预演</h3>
+<div class="g-actions"><button id="gExportJob" type="button" class="g-accent" disabled>导出玻璃交件 (.glass.json)</button><label class="g-file-btn">重新打开交件<input id="gOpenJob" type="file" accept=".json,application/json,.glass"></label></div>
+<p id="gJobName" class="g-name">尚无交件</p>
+<label class="g-newbase-label">任意同尺寸新底图（如文字海报）<input type="file" id="gNewBase" accept="image/png,image/jpeg,image/webp"></label>
+<canvas id="gPreview" class="g-canvas" aria-label="新底图预演"></canvas>
+<p id="gNewBaseName" class="g-name">未选择新底图</p>
+<button id="gDownloadPreview" type="button" class="g-secondary" disabled>下载预演 PNG</button>
+</section>
+</div>
+</section>
 </main><script type="module" src="./ui/main.js"></script></body></html>
