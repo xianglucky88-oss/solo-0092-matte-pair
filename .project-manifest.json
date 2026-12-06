@@ -39,12 +39,28 @@
       "path": "domain/encode.js"
     },
     {
+      "id": "film-sample",
+      "path": "domain/film-sample.js"
+    },
+    {
+      "id": "film-solve",
+      "path": "domain/film-solve.js"
+    },
+    {
       "id": "foreground",
       "path": "domain/foreground.js"
     },
     {
       "id": "input-pair",
       "path": "domain/input-pair.js"
+    },
+    {
+      "id": "normal-version",
+      "path": "domain/normal-version.js"
+    },
+    {
+      "id": "polygon",
+      "path": "domain/polygon.js"
     },
     {
       "id": "preview",
@@ -89,6 +105,14 @@
     {
       "id": "export",
       "path": "ui/export.js"
+    },
+    {
+      "id": "film-panel",
+      "path": "ui/film-panel.js"
+    },
+    {
+      "id": "film-view",
+      "path": "ui/film-view.js"
     },
     {
       "id": "image-import",
@@ -194,6 +218,43 @@
         "export",
         "result-state"
       ]
+    },
+    {
+      "id": "film",
+      "name": "彩膜交件",
+      "entry": "ui/film-panel.js",
+      "steps": [
+        "读取多张带膜照片及各自底色，另留不同底色的照片作复核",
+        "逐通道解出非负透射比例与膜自色并检查采集误差、留验与交件容差",
+        "获批后按海报底色换底预演"
+      ],
+      "success": "彩膜交件获批并可重新换底预演",
+      "failure": "证据矛盾提示复拍，海报条件不足提示补底色",
+      "verification": "npm run demo",
+      "module_ids": [
+        "film-panel",
+        "film-solve",
+        "polygon",
+        "film-sample",
+        "film-view"
+      ]
+    },
+    {
+      "id": "normal",
+      "name": "普通透明版",
+      "entry": "ui/film-panel.js",
+      "steps": [
+        "逐像素查找三通道共用的单一透明度",
+        "按实际编码结果核对全部海报底色的合成偏差"
+      ],
+      "success": "普通透明 PNG 与获准彩膜版本在同一容差内一致",
+      "failure": "普通版不存在时明确只批准彩膜版本",
+      "verification": "npm run demo",
+      "module_ids": [
+        "normal-version",
+        "film-view",
+        "film-panel"
+      ]
     }
   ],
   "complexity": {
@@ -201,7 +262,9 @@
       "照片配对",
       "线性色反演",
       "像素诊断",
-      "换底及透明图"
+      "换底及透明图",
+      "彩膜交件",
+      "普通透明版"
     ]
   }
 }

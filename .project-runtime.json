@@ -23,6 +23,14 @@
     {
       "workflow_id": "preview",
       "command": "npm run demo"
+    },
+    {
+      "workflow_id": "film",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "normal",
+      "command": "npm run demo"
     }
   ]
 }

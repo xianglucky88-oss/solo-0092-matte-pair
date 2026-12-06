@@ -8,6 +8,7 @@ import { clearResult, configureProbe } from './result-state.js';
 import { showProbe } from './probe-view.js';
 import { samplePosition } from './pointer.js';
 import { downloadMatte } from './export.js';
+import './film-panel.js';
 
 const images = [null, null];
 let result = null;
