@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "reshoot": "node tools/reshoot-acceptance.js",
+    "test": "node --test test/reshoot.test.js"
   }
 }

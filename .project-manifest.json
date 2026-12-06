@@ -79,6 +79,26 @@
       "path": "domain/vector.js"
     },
     {
+      "id": "reshoot-interval",
+      "path": "domain/reshoot-interval.js"
+    },
+    {
+      "id": "reshoot-case",
+      "path": "domain/reshoot-case.js"
+    },
+    {
+      "id": "reshoot-planner",
+      "path": "domain/reshoot-planner.js"
+    },
+    {
+      "id": "reshoot-recovery",
+      "path": "domain/reshoot-recovery.js"
+    },
+    {
+      "id": "reshoot",
+      "path": "domain/reshoot.js"
+    },
+    {
       "id": "canvas-view",
       "path": "ui/canvas-view.js"
     },
@@ -121,6 +141,10 @@
     {
       "id": "status",
       "path": "ui/status.js"
+    },
+    {
+      "id": "reshoot-main",
+      "path": "ui/reshoot-main.js"
     }
   ],
   "workflows": [
@@ -194,6 +218,41 @@
         "export",
         "result-state"
       ]
+    },
+    {
+      "id": "reshoot-planning",
+      "name": "一次补拍选板",
+      "entry": "reshoot.html",
+      "steps": [
+        "登记首拍线性 RGB、原底色、候选底板、目标底色和通道分档边界",
+        "枚举首拍允许解释与所有可能档号组，按最大目标通道范围推荐底板"
+      ],
+      "success": "推荐分数最小且同分按登记顺序的候选板",
+      "failure": "候选少于两块、边界非法或案件数据不一致时拒绝登记",
+      "verification": "npm run reshoot",
+      "module_ids": [
+        "reshoot-case",
+        "reshoot-interval",
+        "reshoot-planner",
+        "reshoot-main"
+      ]
+    },
+    {
+      "id": "reshoot-recovery",
+      "name": "实际档位回收出稿",
+      "entry": "reshoot.html",
+      "steps": [
+        "用确认底板、首拍精确值和实际三通道档号收缩透过率区间",
+        "全部像素范围不超过限值时按中点生成目标底色实底 PNG"
+      ],
+      "success": "生成同一份指定底色不透明预览稿",
+      "failure": "无解或仍不够确定的位置被标明，并禁止出稿",
+      "verification": "npm run reshoot",
+      "module_ids": [
+        "reshoot-recovery",
+        "reshoot",
+        "reshoot-main"
+      ]
     }
   ],
   "complexity": {
@@ -201,7 +260,9 @@
       "照片配对",
       "线性色反演",
       "像素诊断",
-      "换底及透明图"
+      "换底及透明图",
+      "一次补拍选板",
+      "档位回收与实底出稿"
     ]
   }
 }

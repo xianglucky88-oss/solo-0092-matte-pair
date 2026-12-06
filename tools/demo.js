@@ -10,6 +10,7 @@ import { summarize } from '../domain/diagnostics.js';
 import { replaceBackground } from '../domain/preview.js';
 import { diagnosticPixels } from '../domain/diagnostic-view.js';
 import { linear8, encode8 } from '../domain/srgb.js';
+import { registerReshoot, recommendBoard, recoverReshoot } from '../domain/reshoot.js';
 
 for (let i = 0; i < 256; i += 1) assert.equal(encode8(linear8[i]), i);
 const backgrounds = sampleBackgrounds.map(parseBackground);
@@ -43,3 +44,29 @@ assert.throws(() => recover(first, second, [backgrounds[0], backgrounds[0]]), /�
 contaminated.pixels[3] = 0;
 assert.throws(() => recover(first, contaminated, backgrounds), /不透明/);
 console.log('通过 · 失配、近同色与含透明输入验证');
+
+const reshootEdges = [0, 0.25, 0.5, 0.75, 1];
+const reshootCase = registerReshoot({
+  width: 2,
+  height: 1,
+  pixels: [5 / 8, 3 / 8, 1 / 2, 5 / 8, 3 / 8, 3 / 8],
+  originalBackground: [0.5, 0.5, 0.5],
+  targetBackground: [0, 0, 0],
+  boundaries: [reshootEdges, reshootEdges, reshootEdges],
+  candidates: [
+    { name: '第一板', rgb: [1, 0.5, 0] },
+    { name: '第二板', rgb: [0.25, 0.875, 0.25] },
+  ],
+});
+const reshootPlan = recommendBoard(reshootCase);
+assert.equal(reshootPlan.recommendedIndex, 1);
+assert.ok(Math.abs(reshootPlan.evaluations[0].score - 0.25) < 1e-12);
+assert.ok(Math.abs(reshootPlan.evaluations[1].score - 1 / 6) < 1e-12);
+const reshootAccepted = recoverReshoot(reshootCase, 1, [[2, 1, 1], [2, 1, 1]], 1 / 6);
+assert.equal(reshootAccepted.ok, true);
+assert.ok(Math.abs(reshootAccepted.reports[0].tBounds.upper - 1 / 3) < 1e-12);
+const reshootRejected = recoverReshoot(reshootCase, 0, [[3, 1, 1], [3, 1, 0]], 1 / 6);
+assert.equal(reshootRejected.ok, false);
+assert.equal(reshootRejected.reports[1].status, 'uncertain');
+assert.ok(Math.abs(reshootRejected.reports[1].range.width - 0.25) < 1e-12);
+console.log('通过 · 一次补拍选板推荐、限值拦截与中点实底预览');

@@ -21,6 +21,6 @@ for (const folder of ['domain', 'ui', 'tools']) {
   }
   if (folder !== 'tools') await cp(new URL(`${folder}/`, root), new URL(`${folder}/`, output), { recursive: true });
 }
-for (const asset of ['index.html', 'style.css']) await cp(new URL(asset, root), new URL(asset, output));
-await writeFile(new URL('assets.json', output), JSON.stringify(files, null, 2));
+for (const asset of ['index.html', 'reshoot.html', 'style.css']) await cp(new URL(asset, root), new URL(asset, output));
+await writeFile(new URL('assets.json', output), JSON.stringify([...files, 'reshoot.html'], null, 2));
 console.log(`已检查并构建 ${files.length} 个浏览器模块到 ${resolve('dist')}`);

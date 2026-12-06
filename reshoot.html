@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次补拍选板 · 双底抠图台</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="reshoot-page">
+  <header>
+    <div>
+      <h1>一次补拍选板</h1>
+      <p>只有一次补拍机会：先评估候选底板，确认后回收三通道档号，再交付指定底色的实底预览稿。</p>
+    </div>
+    <div class="actions">
+      <a class="button-link" href="./index.html">返回原纯色双底入口</a>
+      <button id="loadAcceptance" type="button">载入验收两像素</button>
+    </div>
+  </header>
+
+  <div class="reshoot-grid">
+    <section class="card">
+      <h2>1. 登记第一张照片与候选底板</h2>
+      <div class="form-stack">
+        <label>第一张精确 RGB 照片
+          <input id="firstFile" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <canvas id="firstCanvas" class="linear-canvas" aria-label="第一张首拍照片"></canvas>
+        <p id="firstName" class="muted">未选择图片；可点右上角“载入验收两像素”使用题目样例。</p>
+
+        <fieldset class="color-field">
+          <legend>首拍已知纯底色（线性 RGB）</legend>
+          <div class="rgb-row" data-color-group="original">
+            <label>R <input id="origR" type="number" min="0" max="1" step="0.000001" value="0.5"></label>
+            <label>G <input id="origG" type="number" min="0" max="1" step="0.000001" value="0.5"></label>
+            <label>B <input id="origB" type="number" min="0" max="1" step="0.000001" value="0.5"></label>
+            <input id="origPicker" type="color" value="#bcbcbc" aria-label="首拍底色取色器">
+          </div>
+        </fieldset>
+
+        <fieldset class="color-field">
+          <legend>最终预览底色（线性 RGB）</legend>
+          <div class="rgb-row" data-color-group="target">
+            <label>R <input id="targetR" type="number" min="0" max="1" step="0.000001" value="0"></label>
+            <label>G <input id="targetG" type="number" min="0" max="1" step="0.000001" value="0"></label>
+            <label>B <input id="targetB" type="number" min="0" max="1" step="0.000001" value="0"></label>
+            <input id="targetPicker" type="color" value="#000000" aria-label="目标底色取色器">
+          </div>
+        </fieldset>
+
+        <fieldset class="color-field">
+          <legend>每个通道的分档边界（逗号分隔；首值 0、末值 1）</legend>
+          <div class="edge-row">
+            <label>R <input id="edges0" type="text" value="0,0.25,0.5,0.75,1"></label>
+            <label>G <input id="edges1" type="text" value="0,0.25,0.5,0.75,1"></label>
+            <label>B <input id="edges2" type="text" value="0,0.25,0.5,0.75,1"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="color-field">
+          <legend>候选底板（行顺序就是同分时的登记顺序）</legend>
+          <div id="candidateRows" class="candidate-rows"></div>
+          <button id="addCandidate" type="button" class="secondary">添加候选底板</button>
+        </fieldset>
+
+        <label class="limit-row">出稿误差限值（目标底色上的最大通道范围）
+          <input id="limit" type="number" min="0" step="0.000001" value="0.166667">
+        </label>
+        <button id="registerRecommend" type="button" class="primary">登记并推荐底板</button>
+        <p id="caseStatus" class="status-line" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 推荐与确认</h2>
+      <div id="rankings" class="rankings">
+        <p class="muted">登记后将显示每块板的最坏误差；推荐分最小者，同分按登记顺序。</p>
+      </div>
+      <fieldset id="choiceField" class="choice-field" disabled>
+        <legend>摄影师确认使用的底板</legend>
+        <div id="boardChoices" class="board-choices"></div>
+      </fieldset>
+      <div id="recommendDetail" class="detail-box"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>3. 回收实际档号并生成实底预览</h2>
+      <div class="recover-layout">
+        <div>
+          <label for="actualBins">实际各通道档号（JSON 二维数组、扁平数组，或每行一个像素的 <code>R,G,B</code>）</label>
+          <textarea id="actualBins" rows="5" placeholder="例如 [[2,1,1],[2,1,1]]"></textarea>
+          <div class="actions wrap">
+            <button id="recover" type="button" class="primary" disabled>回收档号并校验</button>
+            <button id="downloadPng" type="button" disabled>下载实底 PNG</button>
+            <button id="acceptSecond" type="button" class="secondary">验收剧情：第二板通过</button>
+            <button id="acceptFirst" type="button" class="secondary">验收剧情：第一板拦截</button>
+          </div>
+          <p id="error" class="error-text" role="alert"></p>
+          <div id="reportSummary" class="report-summary" aria-live="polite"></div>
+        </div>
+        <div class="preview-pane">
+          <canvas id="previewCanvas" class="preview-canvas" aria-label="指定底色实底预览"></canvas>
+          <p class="muted">预览按每个可行像素剩余透过率区间中点生成；PNG 为不透明实底。</p>
+        </div>
+      </div>
+      <div id="pixelReports" class="pixel-reports"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="./ui/reshoot-main.js"></script>
+</body>
+</html>
