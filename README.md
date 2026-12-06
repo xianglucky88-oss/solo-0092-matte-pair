@@ -23,4 +23,12 @@ npm start
 npm run demo
 ```
 
-演示以小规模素材验证领域流程与错误处理。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+演示以小规模素材验证领域流程与错误处理。
+
+## 滑轨快门合成验收
+
+```sh
+npm test
+```
+
+在双底抠图之外，`domain/fraction.js`、`domain/matting-chain.js`、`domain/rational-lp.js`、`domain/new-shutter.js`、`domain/proof-sheet.js` 用精确线性分数把两张纯色底旧片重建成瞬时商品的可行集合，再按新快门与滑轨新底合成样张，并区分旧片矛盾、新底缺测与颜色歧义；`domain/png.js` 提供无依赖 PNG 编码，`domain/srgb-exact.js` 沿用工作台的 sRGB 转换。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
